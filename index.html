@@ -1,181 +1,126 @@
 <!doctype html>
 <html lang="en" ng-app="techFestApp">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="node_modules/angular/angular.min.js"></script>
-    <script src="app.js"></script>
-    <title>Document</title>
-  </head>
-  <body ng-controller="TechFestController">
-    <h1>TechFest Event Registration Portal</h1>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script src="node_modules/angular/angular.min.js"></script>
+<script src="app.js"></script>
+<title>TechFest Event Registration Portal</title>
+</head>
+<body ng-controller="TechFestController">
 
-    <h2>{{eventName}}</h2>
+<h1>{{eventName | uppercase}}</h1>
 
-    <p>Organizer: {{organizer}}</p>
+<p ng-style="{'color': organizerColor}">Organizer: {{organizer}}</p>
 
-    <p>Total Participants: {{participantCount}}</p>
+<p>
+Total Participants:
+<span ng-class="{'green': participantCount >= 100, 'red': participantCount < 100}">
+{{participantCount}}
+</span>
+</p>
 
-    <p>Event Date: {{eventDate | date:'mediumDate'}}</p>
+<p>Event Date: {{eventDate | date:'fullDate'}}</p>
 
-    <hr />
+<hr>
 
-    <!-- Dashboard -->
-    <h3>Edit Dashboard</h3>
+<h3>Edit Dashboard</h3>
 
-    <label>Event Name:</label>
-    <input type="text" ng-model="eventName" />
+<label>Event Name:</label>
+<input type="text" ng-model="eventName">
 
-    <br /><br />
+<label>Organizer:</label>
+<input type="text" ng-model="organizer">
 
-    <label>Organizer:</label>
-    <input type="text" ng-model="organizer" />
+<label>Choose Organizer Text Color:</label>
+<input type="color" ng-model="organizerColor">
 
-    <br /><br />
+<label>Event Date:</label>
+<input type="date" ng-model="eventDate">
 
-    <label>Total Participants:</label>
-    <input type="number" ng-model="participantCount" />
+<hr>
 
-    <br /><br />
+<h2>Select Event Category</h2>
 
-    <label>Event Date:</label>
-    <input type="date" ng-model="eventDate" />
+<select ng-model="selectedCategory"
+ng-options="category for category in categories">
+</select>
 
-    <hr />
+<p><strong>{{selectedCategory}}</strong></p>
 
-    <h2>Participant List</h2>
+<div ng-switch="selectedCategory">
+<p ng-switch-when="AI">AI requires a Google Colab setup.</p>
+<p ng-switch-when="Cyber Security">Bring your own Kali Linux environment.</p>
+<p ng-switch-when="Web Development">Pre-install Node.js and VS Code.</p>
+<p ng-switch-when="Cloud Computing">AWS Free Tier account is recommended.</p>
+<p ng-switch-when="Robotics">Basic Arduino knowledge is preferred.</p>
+<p ng-switch-when="IoT">Bring ESP32 or NodeMCU if available.</p>
+<p ng-switch-default>Standard track guidelines apply.</p>
+</div>
 
-    <table border="1" cellpadding="10">
-      <tr>
-        <th>#</th>
-        <th>Name</th>
-        <th>Email</th>
-      </tr>
+<hr>
 
-      <tr ng-repeat="participant in participants">
-        <td>{{$index + 1}}</td>
-        <td>{{participant.name}}</td>
-        <td>{{participant.email}}</td>
-      </tr>
-    </table>
+<h2>AngularJS Filters</h2>
 
-    <hr />
-    <h2>Select Event Category</h2>
-    <select
-      ng-model="selectedCategory"
-      ng-options="category for category in categories"
-    ></select>
-    <p>
-      Selected Category:
-      <strong>{{selectedCategory}}</strong>
-    </p>
+<p>Organizer: {{organizer | lowercase}}</p>
+<p>Participants: {{participantCount | number}}</p>
+<p>Registration Fee: {{registrationFee | currency}}</p>
 
-    <hr />
+<hr>
 
-    <h2>Category Instructions</h2>
+<h2>Participant Registration</h2>
 
-    <div ng-switch="selectedCategory">
-      <p ng-switch-when="AI">AI requires a Google Colab setup.</p>
+<form name="registrationForm" ng-submit="submitRegistration()" novalidate>
 
-      <p ng-switch-when="Cyber Security">
-        Bring your own Kali Linux environment.
-      </p>
+<label>Event ID</label>
+<input type="text" ng-model="eventId" ng-readonly="true">
 
-      <p ng-switch-when="Web Development">Pre-install Node.js and VS Code.</p>
+<p ng-init="eventCode='TF2026'">Event Code: {{eventCode}}</p>
 
-      <p ng-switch-when="Cloud Computing">
-        AWS Free Tier account is recommended.
-      </p>
+<label>Name</label>
+<input type="text" name="name" ng-model="newParticipant.name" required ng-minlength="3" ng-maxlength="20"><br><br>
 
-      <p ng-switch-when="Robotics">Basic Arduino knowledge is preferred.</p>
+<label>Phone</label>
+<input type="text" name="phone" ng-model="newParticipant.phone" ng-pattern="/^[0-9]{10}$/" required><br><br>
 
-      <p ng-switch-when="IoT">Bring ESP32 or NodeMCU if available.</p>
+<label>Email</label>
+<input type="email" name="email" ng-model="newParticipant.email" required><br><br>
 
-      <p ng-switch-default>Standard track guidelines apply.</p>
-    </div>
+<button type="submit" ng-disabled="registrationForm.$invalid">Register</button>
 
-    <!-- filters -->
-    <hr />
+</form>
 
-    <h2>AngularJS Filters</h2>
+<hr>
 
-    <p><strong>Event Name:</strong> {{eventName | uppercase}}</p>
+<h2>Form State</h2>
 
-    <p><strong>Organizer:</strong> {{organizer | lowercase}}</p>
+<p>Valid: {{registrationForm.$valid}}</p>
+<p>Invalid: {{registrationForm.$invalid}}</p>
+<p>Dirty: {{registrationForm.$dirty}}</p>
+<p>Pristine: {{registrationForm.$pristine}}</p>
+<p>Name Touched: {{registrationForm.name.$touched}}</p>
+<p>Email Touched: {{registrationForm.email.$touched}}</p>
 
-    <p><strong>Participants:</strong> {{participantCount | number}}</p>
+<hr>
 
-    <p><strong>Registration Fee:</strong> {{registrationFee | currency}}</p>
+<h2>Registered Participants</h2>
 
-    <p><strong>Event Date:</strong> {{eventDate | date:'fullDate'}}</p>
+<table border="1">
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Email</th>
+<th>Phone</th>
+</tr>
 
+<tr ng-repeat="participant in participants">
+<td>{{$index+1}}</td>
+<td>{{participant.name}}</td>
+<td>{{participant.email | lowercase}}</td>
+<td>{{participant.phone}}</td>
+</tr>
 
+</table>
 
-
-    
-    <!-- form validation -->
-    <hr />
-
-    <h2>Participant Registration</h2>
-
-    <form name="registrationForm" ng-submit="submitRegistration()" novalidate>
-      <label>Participant Name</label><br />
-
-      <input
-        type="text"
-        name="name"
-        ng-model="newParticipant.name"
-        required
-        ng-minlength="3"
-        ng-maxlength="20"
-      />
-
-      <br />
-
-      <span
-        style="color: red"
-        ng-show="registrationForm.name.$touched && registrationForm.name.$error.required"
-      >
-        Name is required
-      </span>
-
-      <span
-        style="color: red"
-        ng-show="registrationForm.name.$touched && registrationForm.name.$error.minlength"
-      >
-        Minimum 3 characters
-      </span>
-
-      <br /><br />
-
-      <label>Email</label><br />
-
-      <input
-        type="email"
-        name="email"
-        ng-model="newParticipant.email"
-        required
-      />
-
-      <br />
-
-      <span
-        style="color: red"
-        ng-show="registrationForm.email.$touched && registrationForm.email.$error.required"
-      >
-        Email is required
-      </span>
-
-      <span
-        style="color: red"
-        ng-show="registrationForm.email.$touched && registrationForm.email.$error.email"
-      >
-        Invalid Email
-      </span>
-
-      <br /><br />
-
-      <button type="submit">Register</button>
-    </form>
-  </body>
+</body>
 </html>
