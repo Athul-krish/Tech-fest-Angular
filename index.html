@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" ng-app="techFestApp">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="node_modules/angular/angular.min.js"></script>
+    <script src="app.js"></script>
+    <title>Document</title>
+  </head>
+  <body ng-controller="TechFestController">
+    <h1>TechFest Event Registration Portal</h1>
+
+    <h2>{{eventName}}</h2>
+
+    <p>Organizer: {{organizer}}</p>
+
+    <p>Total Participants: {{participantCount}}</p>
+
+    <p>Event Date: {{eventDate | date:'mediumDate'}}</p>
+
+    <hr />
+
+    <!-- Dashboard -->
+    <h3>Edit Dashboard</h3>
+
+    <label>Event Name:</label>
+    <input type="text" ng-model="eventName" />
+
+    <br /><br />
+
+    <label>Organizer:</label>
+    <input type="text" ng-model="organizer" />
+
+    <br /><br />
+
+    <label>Total Participants:</label>
+    <input type="number" ng-model="participantCount" />
+
+    <br /><br />
+
+    <label>Event Date:</label>
+    <input type="date" ng-model="eventDate" />
+
+    <hr />
+
+    <h2>Participant List</h2>
+
+    <table border="1" cellpadding="10">
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Email</th>
+      </tr>
+
+      <tr ng-repeat="participant in participants">
+        <td>{{$index + 1}}</td>
+        <td>{{participant.name}}</td>
+        <td>{{participant.email}}</td>
+      </tr>
+    </table>
+  </body>
+</html>
