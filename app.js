@@ -6,7 +6,6 @@ app.controller("TechFestController", function ($scope) {
   $scope.participantCount = 0;
   $scope.eventDate = new Date();
 
-
   //participants
   $scope.participants = [
     {
@@ -19,7 +18,6 @@ app.controller("TechFestController", function ($scope) {
     },
   ];
 
-
   //department
   $scope.categories = [
     "AI",
@@ -31,4 +29,11 @@ app.controller("TechFestController", function ($scope) {
   ];
 
   $scope.selectedCategory = $scope.categories[0];
+  $scope.registrationFee = 500;
+
+  //add participant
+  $scope.newParticipant = {
+    name: "",
+    email: "",
+  };
 });

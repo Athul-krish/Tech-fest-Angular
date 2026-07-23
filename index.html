@@ -59,8 +59,6 @@
       </tr>
     </table>
 
-
-
     <hr />
     <h2>Select Event Category</h2>
     <select
@@ -72,7 +70,112 @@
       <strong>{{selectedCategory}}</strong>
     </p>
 
+    <hr />
+
+    <h2>Category Instructions</h2>
+
+    <div ng-switch="selectedCategory">
+      <p ng-switch-when="AI">AI requires a Google Colab setup.</p>
+
+      <p ng-switch-when="Cyber Security">
+        Bring your own Kali Linux environment.
+      </p>
+
+      <p ng-switch-when="Web Development">Pre-install Node.js and VS Code.</p>
+
+      <p ng-switch-when="Cloud Computing">
+        AWS Free Tier account is recommended.
+      </p>
+
+      <p ng-switch-when="Robotics">Basic Arduino knowledge is preferred.</p>
+
+      <p ng-switch-when="IoT">Bring ESP32 or NodeMCU if available.</p>
+
+      <p ng-switch-default>Standard track guidelines apply.</p>
+    </div>
+
+    <!-- filters -->
+    <hr />
+
+    <h2>AngularJS Filters</h2>
+
+    <p><strong>Event Name:</strong> {{eventName | uppercase}}</p>
+
+    <p><strong>Organizer:</strong> {{organizer | lowercase}}</p>
+
+    <p><strong>Participants:</strong> {{participantCount | number}}</p>
+
+    <p><strong>Registration Fee:</strong> {{registrationFee | currency}}</p>
+
+    <p><strong>Event Date:</strong> {{eventDate | date:'fullDate'}}</p>
+
+
+
 
     
+    <!-- form validation -->
+    <hr />
+
+    <h2>Participant Registration</h2>
+
+    <form name="registrationForm" ng-submit="submitRegistration()" novalidate>
+      <label>Participant Name</label><br />
+
+      <input
+        type="text"
+        name="name"
+        ng-model="newParticipant.name"
+        required
+        ng-minlength="3"
+        ng-maxlength="20"
+      />
+
+      <br />
+
+      <span
+        style="color: red"
+        ng-show="registrationForm.name.$touched && registrationForm.name.$error.required"
+      >
+        Name is required
+      </span>
+
+      <span
+        style="color: red"
+        ng-show="registrationForm.name.$touched && registrationForm.name.$error.minlength"
+      >
+        Minimum 3 characters
+      </span>
+
+      <br /><br />
+
+      <label>Email</label><br />
+
+      <input
+        type="email"
+        name="email"
+        ng-model="newParticipant.email"
+        required
+      />
+
+      <br />
+
+      <span
+        style="color: red"
+        ng-show="registrationForm.email.$touched && registrationForm.email.$error.required"
+      >
+        Email is required
+      </span>
+
+      <span
+        style="color: red"
+        ng-show="registrationForm.email.$touched && registrationForm.email.$error.email"
+      >
+        Invalid Email
+      </span>
+
+      <br /><br />
+
+      <button type="submit">Register</button>
+    </form>
   </body>
 </html>
